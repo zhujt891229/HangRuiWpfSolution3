@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Geometry x:Key="Icon_Home">M2,11 L12,2 L22,11 V22 H15 V14 H9 V22 H2 Z</Geometry>
+    <Geometry x:Key="Icon_Main">M2,4 H22 V18 H2 Z M8,21 H16 M12,18 V21 M5,7 H19 M5,10 H13</Geometry>
+    <Geometry x:Key="Icon_Products">M5,2 H16 L20,6 V22 H5 Z M16,2 V6 H20 M8,11 H17 M8,14 H17 M8,17 H14</Geometry>
+    <Geometry x:Key="Icon_Pneumatic">M2,8 H9 V16 H2 Z M9,12 H15 M15,6 H22 V18 H15 Z M4,10 H7 M17,9 H20</Geometry>
+    <Geometry x:Key="Icon_AxisTable">M9,2 H15 V8 H9 Z M12,8 V20 M5,20 H19 M6,12 H9 M15,12 H18</Geometry>
+    <Geometry x:Key="Icon_AxisPosmo">M2,10 H22 V14 H2 Z M6,6 V18 M18,6 V18 M9,7 H15 M9,17 H15</Geometry>
+    <Geometry x:Key="Icon_System">M10,2 H14 L15,5 L18,6 L21,4 L23,7 L20,9 L20,12 L23,14 L21,17 L18,15 L15,16 L14,19 H10 L9,16 L6,15 L3,17 L1,14 L4,12 L4,9 L1,7 L3,4 L6,6 L9,5 Z M12,9 A3,3 0 1,0 12,15 A3,3 0 1,0 12,9 Z</Geometry>
+    <Geometry x:Key="Icon_SystemParameters">M3,21 L16,8 M14,3 L21,10 L18,13 L11,6 Z M21,21 L11,11 M4,2 L10,8 L7,11 L1,5 Z</Geometry>
+    <Geometry x:Key="Icon_Globe">M12,2 A10,10 0 1,0 12,22 A10,10 0 1,0 12,2 M2,12 H22 M12,2 C7,7 7,17 12,22 M12,2 C17,7 17,17 12,22</Geometry>
+    <Geometry x:Key="Icon_Logo">M2,2 H22 V22 H2 Z M6,6 C10,3 18,4 18,9 C18,13 13,15 9,15 C7,15 7,18 10,18 C13,18 15,17 17,15 M9,9 H16</Geometry>
+</ResourceDictionary>

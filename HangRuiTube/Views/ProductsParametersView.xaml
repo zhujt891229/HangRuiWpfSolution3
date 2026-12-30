@@ -1,0 +1,161 @@
+<UserControl x:Class="HangRuiTube.Views.ProductsParametersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:ProductsParametersViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30,0,0">
+            <!-- Loader station -->
+            <Border Style="{StaticResource HmiPanel}" Width="370" Height="355" Margin="0,0,30,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Prod_Loader], Source={x:Static infra:TranslationSource.Instance}}"
+                               Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,16" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="42" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Prod_Radius], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Loader.Radius, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Prod_Length], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Loader.Length, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Prod_Row], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Loader.Row, Mode=TwoWay, StringFormat=0}" />
+                    </Grid>
+
+                    <Border Height="28" BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1"
+                            Background="{Binding Plc.Loader.Validated, Converter={StaticResource BoolToBrushConverter}}">
+                        <TextBlock Text="{Binding LoaderStatusText}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" />
+                    </Border>
+
+                    <Button Height="34" Margin="40,18,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding ValidDataCommand}" CommandParameter="1"
+                            Content="{Binding [Prod_ValidData], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <Button Height="34" Margin="40,12,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding EraseDataCommand}" CommandParameter="1"
+                            Content="{Binding [Prod_EraseData], Source={x:Static infra:TranslationSource.Instance}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Bender station -->
+            <Border Style="{StaticResource HmiPanel}" Width="370" Height="355" Margin="0,0,30,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Prod_Bender], Source={x:Static infra:TranslationSource.Instance}}"
+                               Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,16" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="42" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Prod_Radius], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Bender.Radius, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Prod_Length], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Bender.Length, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Prod_Row], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Bender.Row, Mode=TwoWay, StringFormat=0}" />
+                    </Grid>
+
+                    <Border Height="28" BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1"
+                            Background="{Binding Plc.Bender.Validated, Converter={StaticResource BoolToBrushConverter}}">
+                        <TextBlock Text="{Binding BenderStatusText}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" />
+                    </Border>
+
+                    <Button Height="34" Margin="40,18,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding ValidDataCommand}" CommandParameter="2"
+                            Content="{Binding [Prod_ValidData], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <Button Height="34" Margin="40,12,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding EraseDataCommand}" CommandParameter="2"
+                            Content="{Binding [Prod_EraseData], Source={x:Static infra:TranslationSource.Instance}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Unloading table station -->
+            <Border Style="{StaticResource HmiPanel}" Width="370" Height="355">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Prod_Table], Source={x:Static infra:TranslationSource.Instance}}"
+                               Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,16" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="42" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="32" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Prod_Radius], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Table.Radius, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Prod_Length], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Table.Length, Mode=TwoWay, StringFormat=0.00}" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding [Prod_UnitMm], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" Margin="6,0,0,0" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Prod_Row], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                                 Text="{Binding Plc.Table.Row, Mode=TwoWay, StringFormat=0}" />
+                    </Grid>
+
+                    <Border Height="28" BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1"
+                            Background="{Binding Plc.Table.Validated, Converter={StaticResource BoolToBrushConverter}}">
+                        <TextBlock Text="{Binding TableStatusText}" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" />
+                    </Border>
+
+                    <Button Height="34" Margin="40,18,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding ValidDataCommand}" CommandParameter="3"
+                            Content="{Binding [Prod_ValidData], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <Button Height="34" Margin="40,12,40,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding EraseDataCommand}" CommandParameter="3"
+                            Content="{Binding [Prod_EraseData], Source={x:Static infra:TranslationSource.Instance}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" Margin="60,20,60,0" TextWrapping="Wrap"
+                   Text="{Binding [Prod_Hint], Source={x:Static infra:TranslationSource.Instance}}"
+                   Style="{StaticResource HmiLabel}" FontSize="12" />
+    </Grid>
+</UserControl>

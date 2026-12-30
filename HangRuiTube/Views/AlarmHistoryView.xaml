@@ -1,0 +1,48 @@
+<UserControl x:Class="HangRuiTube.Views.AlarmHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:AlarmHistoryViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}" Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="44" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource HmiResetYellowBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1,1,1,0">
+            <TextBlock Text="{Binding [Alarm_History], Source={x:Static infra:TranslationSource.Instance}}"
+                       Foreground="#1A1A1A" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Alarms.History}"
+                  Style="{StaticResource HmiDataGrid}"
+                  ColumnHeaderStyle="{StaticResource HmiColumnHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="100" Binding="{Binding Number}"
+                                    Header="{Binding [Alarm_ColNo], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="110" Binding="{Binding Time}"
+                                    Header="{Binding [Alarm_ColTime], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Date}"
+                                    Header="{Binding [Alarm_ColDate], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="*" Binding="{Binding Text}"
+                                    Header="{Binding [Alarm_ColText], Source={x:Static infra:TranslationSource.Instance}}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Width="110" Height="30" HorizontalAlignment="Left" Style="{StaticResource HmiButton}"
+                Command="{Binding BackCommand}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="◀" Margin="0,0,6,0" FontWeight="Bold" />
+                <TextBlock Text="{Binding [Alarm_Back], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Button>
+    </Grid>
+</UserControl>

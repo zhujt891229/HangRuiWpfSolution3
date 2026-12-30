@@ -1,0 +1,220 @@
+<UserControl x:Class="HangRuiTube.Views.ManualAxisTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:ManualAxisTableViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="440" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="310" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Table #1 axis zone -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HmiPanel}" Margin="0,0,12,10">
+            <StackPanel>
+                <TextBlock Text="{Binding [Axis_Table1], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,10" />
+                <Button Height="32" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding JogCommand}" CommandParameter="1:Up"
+                        Content="{Binding [Axis_UpTable], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="32" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding JogCommand}" CommandParameter="1:Down"
+                        Content="{Binding [Axis_DownTable], Source={x:Static infra:TranslationSource.Instance}}" />
+
+                <Grid Margin="0,10,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="125" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="28" />
+                        <RowDefinition Height="28" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Axis_TargetPosition], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiValueBox}" IsReadOnly="True"
+                             Text="{Binding Plc.Table1.TargetPosition, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Axis_ActualPosition], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}" IsReadOnly="True"
+                             Text="{Binding Plc.Table1.ActualPosition, StringFormat=0.00}" />
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="{Binding [Axis_Status], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table1.DriverStatus, Converter={StaticResource DriverStatusToBrushConverter}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="{Binding [Axis_HomingSensor], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table1.HomingSensor, Converter={StaticResource BoolToBrushConverter}}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Height="28" Margin="0,0,6,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding HomeCommand}" CommandParameter="1"
+                            Content="{Binding [Axis_Homing], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding [Axis_Homed], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table1.Homed, Converter={StaticResource BoolToBrushConverter}}" />
+                    </StackPanel>
+                </Grid>
+
+                <Button Height="30" Margin="0,8,0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="1:Loading"
+                        Content="{Binding [Axis_LoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="1:NearLoading"
+                        Content="{Binding [Axis_NearLoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="1:Waiting"
+                        Content="{Binding [Axis_WaitingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="1:Low"
+                        Content="{Binding [Axis_LowPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Semi automatic both tables zone -->
+        <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource HmiPanelBrightYellowBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1" Margin="0,0,12,10" Padding="12">
+            <StackPanel>
+                <TextBlock Text="{Binding [Axis_SemiAuto], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,16" />
+                <Button Height="34" Margin="0,4" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="Both:Loading"
+                        Content="{Binding [Axis_LoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="34" Margin="0,4" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="Both:NearLoading"
+                        Content="{Binding [Axis_NearLoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="34" Margin="0,4" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="Both:Waiting"
+                        Content="{Binding [Axis_WaitingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="34" Margin="0,4" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="Both:Low"
+                        Content="{Binding [Axis_LowPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="34" Margin="0,14,0,0" Style="{StaticResource HmiButton}"
+                        Command="{Binding HomeCommand}" CommandParameter="Both"
+                        Content="{Binding [Axis_Homing], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Table #2 axis zone -->
+        <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource HmiPanel}" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="{Binding [Axis_Table2], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,10" />
+                <Button Height="32" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding JogCommand}" CommandParameter="2:Up"
+                        Content="{Binding [Axis_UpTable], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="32" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding JogCommand}" CommandParameter="2:Down"
+                        Content="{Binding [Axis_DownTable], Source={x:Static infra:TranslationSource.Instance}}" />
+
+                <Grid Margin="0,10,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="125" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="28" />
+                        <RowDefinition Height="28" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Axis_TargetPosition], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiValueBox}" IsReadOnly="True"
+                             Text="{Binding Plc.Table2.TargetPosition, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Axis_ActualPosition], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}" IsReadOnly="True"
+                             Text="{Binding Plc.Table2.ActualPosition, StringFormat=0.00}" />
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="{Binding [Axis_Status], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table2.DriverStatus, Converter={StaticResource DriverStatusToBrushConverter}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="{Binding [Axis_HomingSensor], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table2.HomingSensor, Converter={StaticResource BoolToBrushConverter}}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Height="28" Margin="0,0,6,0" Style="{StaticResource HmiButton}"
+                            Command="{Binding HomeCommand}" CommandParameter="2"
+                            Content="{Binding [Axis_Homing], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding [Axis_Homed], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                        <Ellipse Style="{StaticResource HmiCircleLamp}" Width="12" Height="12"
+                                 Fill="{Binding Plc.Table2.Homed, Converter={StaticResource BoolToBrushConverter}}" />
+                    </StackPanel>
+                </Grid>
+
+                <Button Height="30" Margin="0,8,0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="2:Loading"
+                        Content="{Binding [Axis_LoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="2:NearLoading"
+                        Content="{Binding [Axis_NearLoadingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="2:Waiting"
+                        Content="{Binding [Axis_WaitingPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Button Height="30" Margin="0,3" Style="{StaticResource HmiButton}"
+                        Command="{Binding MovePositionCommand}" CommandParameter="2:Low"
+                        Content="{Binding [Axis_LowPosition], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Unloading tables schematic -->
+        <Border Grid.Row="1" Grid.ColumnSpan="3" BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1"
+                Background="{StaticResource HmiBackgroundBrush}">
+            <Canvas>
+                <Path Data="M40,120 H1240 M40,120 V220 M1240,120 V220
+                            M60,40 H600 V120 M680,40 H1220 V120
+                            M100,40 V120 M180,40 V120 M260,40 V120 M340,40 V120 M420,40 V120 M500,40 V120
+                            M720,40 V120 M800,40 V120 M880,40 V120 M960,40 V120 M1040,40 V120 M1120,40 V120
+                            M60,120 L180,40 M180,120 L300,40 M300,120 L420,40 M420,120 L540,40
+                            M680,120 L800,40 M800,120 L920,40 M920,120 L1040,40 M1040,120 L1160,40"
+                      Stroke="#202020" StrokeThickness="1.6" Fill="Transparent" />
+                <Path Data="M40,220 H620 M660,220 H1240 M120,220 V270 H540 V220 M740,220 V270 H1160 V220"
+                      Stroke="#303030" StrokeThickness="1.5" Fill="#B8B8B8" />
+                <Ellipse Canvas.Left="250" Canvas.Top="160" Width="14" Height="14"
+                         Fill="{Binding Plc.Table1.Homed, Converter={StaticResource BoolToBrushConverter}}"
+                         Stroke="#666666" />
+                <Ellipse Canvas.Left="870" Canvas.Top="160" Width="14" Height="14"
+                         Fill="{Binding Plc.Table2.Homed, Converter={StaticResource BoolToBrushConverter}}"
+                         Stroke="#666666" />
+            </Canvas>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,237 @@
+<Window x:Class="HangRuiTube.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:prism="http://prismlibrary.com/"
+        xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+        Title="{Binding [App_Title], Source={x:Static infra:TranslationSource.Instance}}"
+        Width="1280" Height="960" MinWidth="800" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource HmiBackgroundBrush}"
+        FontFamily="Segoe UI, Microsoft YaHei, Arial">
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1280" Height="960" Background="{StaticResource HmiBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="118" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="62" />
+            </Grid.RowDefinitions>
+
+            <!-- Upper band: present on every screen -->
+            <Border Grid.Row="0" Background="{StaticResource HmiBandBrush}"
+                    BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="0,0,0,1" Height="106">
+                <Grid>
+                    <!-- HangRui logo + date/time -->
+                    <Border x:Name="LogoBlock" Width="157" Height="90" VerticalAlignment="Center"
+                            HorizontalAlignment="Left" Background="White"
+                            BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="0,0,1,1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="58" />
+                                <RowDefinition Height="26" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="2,6,2,2">
+                                <Viewbox Width="42" Height="42" Margin="0,0,2,0">
+                                    <Path Data="{StaticResource Icon_Logo}" Stroke="{StaticResource HmiNavyBrush}"
+                                          StrokeThickness="1.4" Fill="Transparent" />
+                                </Viewbox>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding [Company], Source={x:Static infra:TranslationSource.Instance}}"
+                                               Foreground="{StaticResource HmiNavyBrush}" FontSize="15" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding [BrandLine], Source={x:Static infra:TranslationSource.Instance}}"
+                                               Foreground="{StaticResource HmiNavyBrush}" FontSize="10"
+                                               Width="102" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Grid.Row="1" Text="{Binding ClockText}" FontSize="11"
+                                       VerticalAlignment="Center" Margin="4,0,2,0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Language selection button -->
+                    <Button x:Name="LanguageButton" Width="34" Height="34" HorizontalAlignment="Left"
+                            VerticalAlignment="Top" Margin="160,6,0,0" Style="{StaticResource HmiNavButton}"
+                            Command="{Binding ToggleLanguageCommand}"
+                            ToolTip="{Binding [Btn_Language], Source={x:Static infra:TranslationSource.Instance}}">
+                        <Viewbox Width="28" Height="28">
+                            <Path Data="{StaticResource Icon_Globe}" Stroke="#1B8A3C" StrokeThickness="1.6"
+                                  Fill="#DDF3E2" StrokeLineJoin="Round" />
+                        </Viewbox>
+                    </Button>
+                    <TextBlock Text="{Binding LanguageDisplayName, Source={x:Static infra:TranslationSource.Instance}}"
+                               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="196,14,0,0"
+                               FontSize="12" FontWeight="SemiBold" />
+
+                    <!-- Manual / Automatic / Homing mode selection -->
+                    <ComboBox x:Name="ModeComboBox" Width="116" Height="30" HorizontalAlignment="Left"
+                              VerticalAlignment="Top" Margin="160,48,0,0"
+                              ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding SelectedMode, Mode=TwoWay}"
+                              DisplayMemberPath="Label" FontSize="12" FontWeight="SemiBold"
+                              VerticalContentAlignment="Center"
+                              Background="White" BorderBrush="{StaticResource HmiBorderBrush}" />
+
+                    <!-- Red PLC message banner -->
+                    <Button x:Name="BannerButton" Margin="280,4,117,0" Height="64" VerticalAlignment="Top"
+                            Background="{Binding BannerBrush}" BorderBrush="{StaticResource HmiBorderBrush}"
+                            BorderThickness="1" Cursor="Hand" Command="{Binding ShowMessagesCommand}">
+                        <TextBlock Text="{Binding BannerText}" Foreground="White" FontSize="26"
+                                   FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+
+                    <!-- Reset Fault -->
+                    <Button x:Name="ResetFaultButton" Width="110" Height="64" HorizontalAlignment="Right"
+                            VerticalAlignment="Top" Margin="0,4,4,0" Background="{StaticResource HmiResetYellowBrush}"
+                            BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1"
+                            FontSize="15" FontWeight="Bold" Command="{Binding ResetFaultCommand}"
+                            Content="{Binding [Btn_ResetFault], Source={x:Static infra:TranslationSource.Instance}}"
+                            TextBlock.TextAlignment="Center" />
+
+                    <!-- Latest fault / status line -->
+                    <Button x:Name="InfoButton" Margin="280,0,4,4" Height="30" VerticalAlignment="Bottom"
+                            Background="{Binding InfoBrush}" BorderBrush="{StaticResource HmiBorderBrush}"
+                            BorderThickness="1" Cursor="Hand" Command="{Binding ShowMessagesCommand}"
+                            HorizontalContentAlignment="Left" Padding="6,0">
+                        <TextBlock Text="{Binding InfoText}" Foreground="White" FontSize="12" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Main navigation content region -->
+            <ContentControl Grid.Row="1" prism:RegionManager.RegionName="{x:Static infra:RegionNames.ContentRegion}" />
+
+            <!-- Lower band: navigation buttons present on every screen -->
+            <Border Grid.Row="2" Background="{StaticResource HmiBandBrush}"
+                    BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="0,1,0,0">
+                <Grid Margin="6,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="NavMainButton" Grid.Column="0" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.Main}"
+                            ToolTip="{Binding [Nav_Main], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,3,0">
+                                <Path Data="{StaticResource Icon_Main}" Stroke="#305070" StrokeThickness="1.4"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_Main], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavProductsButton" Grid.Column="1" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.ProductsParameters}"
+                            ToolTip="{Binding [Nav_ProductsParameters], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_Products}" Stroke="#A08000" StrokeThickness="1.4"
+                                      Fill="#FFF2A0" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_ProductsParameters], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavPneumaticButton" Grid.Column="2" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.ManualPneumaticRoll}"
+                            ToolTip="{Binding [Nav_ManualPneumaticRoll], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_Pneumatic}" Stroke="#305070" StrokeThickness="1.4"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_ManualPneumaticRoll], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavAxisTableButton" Grid.Column="3" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.ManualAxisTable}"
+                            ToolTip="{Binding [Nav_ManualAxisTable], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_AxisTable}" Stroke="#305070" StrokeThickness="1.4"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_ManualAxisTable], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavAxisPosmoButton" Grid.Column="4" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.ManualAxisPosmo}"
+                            ToolTip="{Binding [Nav_ManualAxisPosmo], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_AxisPosmo}" Stroke="#305070" StrokeThickness="1.4"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_ManualAxisPosmo], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavSystemButton" Grid.Column="5" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.System}"
+                            ToolTip="{Binding [Nav_System], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_System}" Stroke="#305070" StrokeThickness="1.3"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_System], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="NavSystemParamsButton" Grid.Column="6" Style="{StaticResource HmiNavButton}" Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static infra:ViewNames.SystemParameters}"
+                            ToolTip="{Binding [Nav_SystemParameters], Source={x:Static infra:TranslationSource.Instance}}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Viewbox Width="26" Height="26" Margin="0,0,4,0">
+                                <Path Data="{StaticResource Icon_SystemParameters}" Stroke="#305070" StrokeThickness="1.5"
+                                      Fill="#E4ECF5" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Text="{Binding [Nav_SystemParameters], Source={x:Static infra:TranslationSource.Instance}}"
+                                       FontSize="10.5" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Clean screen overlay -->
+            <Grid Grid.RowSpan="3" Visibility="{Binding IsCleanScreenActive, Converter={StaticResource BoolToVisibilityConverter}}"
+                  Background="#80000000" Panel.ZIndex="10">
+                <Button Width="360" Height="110" Style="{StaticResource HmiButton}" FontSize="16"
+                        Command="{Binding ResumeTouchCommand}">
+                    <TextBlock Text="{Binding [Msg_CleanScreen], Source={x:Static infra:TranslationSource.Instance}}"
+                               TextWrapping="Wrap" TextAlignment="Center" />
+                </Button>
+            </Grid>
+
+            <!-- Touch calibration overlay -->
+            <Grid Grid.RowSpan="3" Visibility="{Binding IsCalibrationActive, Converter={StaticResource BoolToVisibilityConverter}}"
+                  Background="#90000000" Panel.ZIndex="11">
+                <Border Width="220" Height="220" Background="White" BorderBrush="#333333" BorderThickness="2"
+                        CornerRadius="4">
+                    <Grid>
+                        <Path Data="M110,10 V210 M10,110 H210" Stroke="#C00000" StrokeThickness="1.5" />
+                        <Ellipse Width="26" Height="26" Stroke="#00A000" StrokeThickness="2" Fill="Transparent"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Button Width="120" Margin="48,168,48,14"
+                                Style="{StaticResource HmiButton}" Command="{Binding CloseCalibrationCommand}"
+                                Content="{Binding [Sys_Confirm], Source={x:Static infra:TranslationSource.Instance}}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</Window>

@@ -1,0 +1,102 @@
+<UserControl x:Class="HangRuiTube.Views.FaultWarningSystemView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:FaultWarningSystemViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}" Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24" />
+            <RowDefinition Height="235" />
+            <RowDefinition Height="24" />
+            <RowDefinition Height="155" />
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="44" />
+        </Grid.RowDefinitions>
+
+        <!-- Fault messages -->
+        <Border Grid.Row="0" Background="{StaticResource HmiBannerRedBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1,1,1,0">
+            <TextBlock Text="{Binding [Alarm_FaultMessage], Source={x:Static infra:TranslationSource.Instance}}"
+                       Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Alarms.Faults}"
+                  Style="{StaticResource HmiDataGrid}"
+                  ColumnHeaderStyle="{StaticResource HmiColumnHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="70" Binding="{Binding Number}"
+                                    Header="{Binding [Alarm_ColNo], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Location}"
+                                    Header="{Binding [Alarm_ColLocation], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Time}"
+                                    Header="{Binding [Alarm_ColTime], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="90" Binding="{Binding Date}"
+                                    Header="{Binding [Alarm_ColDate], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="*" Binding="{Binding Text}"
+                                    Header="{Binding [Alarm_ColText], Source={x:Static infra:TranslationSource.Instance}}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Warning messages -->
+        <Border Grid.Row="2" Background="{StaticResource HmiOrangeBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1,1,1,0">
+            <TextBlock Text="{Binding [Alarm_WarningMessage], Source={x:Static infra:TranslationSource.Instance}}"
+                       Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Alarms.Warnings}"
+                  Style="{StaticResource HmiDataGrid}"
+                  ColumnHeaderStyle="{StaticResource HmiColumnHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="70" Binding="{Binding Number}"
+                                    Header="{Binding [Alarm_ColNo], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Location}"
+                                    Header="{Binding [Alarm_ColLocation], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Time}"
+                                    Header="{Binding [Alarm_ColTime], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="90" Binding="{Binding Date}"
+                                    Header="{Binding [Alarm_ColDate], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="*" Binding="{Binding Text}"
+                                    Header="{Binding [Alarm_ColText], Source={x:Static infra:TranslationSource.Instance}}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- System messages -->
+        <Border Grid.Row="4" Background="{StaticResource HmiResetYellowBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1,1,1,0">
+            <TextBlock Text="{Binding [Alarm_SystemMessage], Source={x:Static infra:TranslationSource.Instance}}"
+                       Foreground="#1A1A1A" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+        <DataGrid Grid.Row="5" ItemsSource="{Binding Alarms.SystemMessages}"
+                  Style="{StaticResource HmiDataGrid}"
+                  ColumnHeaderStyle="{StaticResource HmiColumnHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="70" Binding="{Binding Number}"
+                                    Header="{Binding [Alarm_ColNo], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Location}"
+                                    Header="{Binding [Alarm_ColLocation], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="100" Binding="{Binding Time}"
+                                    Header="{Binding [Alarm_ColTime], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="90" Binding="{Binding Date}"
+                                    Header="{Binding [Alarm_ColDate], Source={x:Static infra:TranslationSource.Instance}}" />
+                <DataGridTextColumn Width="*" Binding="{Binding Text}"
+                                    Header="{Binding [Alarm_ColText], Source={x:Static infra:TranslationSource.Instance}}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- History alarm navigation -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Ellipse Width="14" Height="14" Fill="{StaticResource HmiGreenBrush}" Stroke="#666666" Margin="0,0,6,0" />
+            <Button Width="130" Height="32" Style="{StaticResource HmiButton}"
+                    Command="{Binding HistoryAlarmCommand}"
+                    Content="{Binding [Alarm_HistoryAlarm], Source={x:Static infra:TranslationSource.Instance}}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

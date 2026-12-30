@@ -1,0 +1,305 @@
+<UserControl x:Class="HangRuiTube.Views.ManualPneumaticRollView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:ManualPneumaticRollViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="265" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="490" />
+            <ColumnDefinition Width="510" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Table #1 vees zone -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HmiPanel}" Margin="0,0,10,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="22" />
+                    <RowDefinition Height="100" />
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding [Pneu_Table1], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" />
+
+                <Grid Grid.Row="1" Margin="4,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G1"
+                                  IsChecked="{Binding Plc.Cylinders[G1], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="1 &amp; 2" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G1D"
+                                  IsChecked="{Binding Plc.Cylinders[G1D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="1 &amp; 2" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G2"
+                                  IsChecked="{Binding Plc.Cylinders[G2], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="3 &amp; 4" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G2D"
+                                  IsChecked="{Binding Plc.Cylinders[G2D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="3 &amp; 4" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="2" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G3"
+                                  IsChecked="{Binding Plc.Cylinders[G3], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="5 &amp; 6" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="2" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G3D"
+                                  IsChecked="{Binding Plc.Cylinders[G3D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="5 &amp; 6" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                </Grid>
+
+                <Grid Grid.Row="2" Margin="4,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ToggleButton Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="C1"
+                                  IsChecked="{Binding Plc.Cylinders[C1], Mode=OneWay}"
+                                  Content="{Binding [Pneu_UpCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <ToggleButton Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="C1D"
+                                  IsChecked="{Binding Plc.Cylinders[C1D], Mode=OneWay}"
+                                  Content="{Binding [Pneu_DownCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                </Grid>
+
+                <Path Grid.Row="3" Data="M20,60 L130,60 L110,20 L40,20 Z M160,60 L270,60 L250,20 L180,20 Z M300,60 L410,60 L390,20 L320,20 Z
+                                         M20,60 V80 M130,60 V80 M160,60 V80 M270,60 V80 M300,60 V80 M410,60 V80"
+                      Stroke="#303030" StrokeThickness="1.5" Fill="#B0B0B0" HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Table #2 vees zone -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiPanel}" Margin="0,0,10,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="22" />
+                    <RowDefinition Height="100" />
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding [Pneu_Table2], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" />
+
+                <Grid Grid.Row="1" Margin="4,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G4"
+                                  IsChecked="{Binding Plc.Cylinders[G4], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="7 &amp; 8" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G4D"
+                                  IsChecked="{Binding Plc.Cylinders[G4D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="7 &amp; 8" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G5"
+                                  IsChecked="{Binding Plc.Cylinders[G5], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="9 &amp; 10" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G5D"
+                                  IsChecked="{Binding Plc.Cylinders[G5D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="9 &amp; 10" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <ToggleButton Grid.Row="0" Grid.Column="2" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G6"
+                                  IsChecked="{Binding Plc.Cylinders[G6], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_UpGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="11 &amp; 12" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Grid.Column="2" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="G6D"
+                                  IsChecked="{Binding Plc.Cylinders[G6D], Mode=OneWay}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding [Pneu_DownGuide], Source={x:Static infra:TranslationSource.Instance}}" FontSize="10" />
+                            <TextBlock Text="11 &amp; 12" FontSize="10" />
+                        </StackPanel>
+                    </ToggleButton>
+                </Grid>
+
+                <Grid Grid.Row="2" Margin="4,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ToggleButton Grid.Column="0" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="C2"
+                                  IsChecked="{Binding Plc.Cylinders[C2], Mode=OneWay}"
+                                  Content="{Binding [Pneu_UpCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <ToggleButton Grid.Column="1" Margin="2" Style="{StaticResource HmiToggleButton}"
+                                  Command="{Binding ToggleCylinderCommand}" CommandParameter="C2D"
+                                  IsChecked="{Binding Plc.Cylinders[C2D], Mode=OneWay}"
+                                  Content="{Binding [Pneu_DownCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                </Grid>
+
+                <Path Grid.Row="3" Data="M20,60 L130,60 L110,20 L40,20 Z M160,60 L270,60 L250,20 L180,20 Z M300,60 L410,60 L390,20 L320,20 Z
+                                         M20,60 V80 M130,60 V80 M160,60 V80 M270,60 V80 M300,60 V80 M410,60 V80"
+                      Stroke="#303030" StrokeThickness="1.5" Fill="#B0B0B0" HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Tube clamp zone -->
+        <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource HmiPanel}" Margin="0,0,0,10">
+            <StackPanel Margin="4">
+                <ToggleButton Height="38" Margin="0,10" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="OpenClamp"
+                              IsChecked="{Binding Plc.Cylinders[ClampOpen], Mode=OneWay}"
+                              Content="{Binding [Pneu_OpenClamp], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Path Data="M30,20 H110 V90 H30 Z M45,35 H95 V75 H45 Z M70,20 V90"
+                      Stroke="#303030" StrokeThickness="1.5" Fill="#B8B8B8" HorizontalAlignment="Center"
+                      Width="130" Height="100" Stretch="Uniform" />
+                <ToggleButton Height="38" Margin="0,10" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="CloseClamp"
+                              IsChecked="{Binding Plc.Cylinders[ClampClose], Mode=OneWay}"
+                              Content="{Binding [Pneu_CloseClamp], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Motorized rollers zone -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HmiPanel}" Margin="0,0,10,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="50" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ToggleButton Grid.Row="0" Grid.Column="0" Margin="10,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleRollerCommand}" CommandParameter="Bender"
+                              IsChecked="{Binding Plc.Rollers[Bender], Mode=OneWay}"
+                              Content="{Binding [Pneu_EnableRollerBender], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="0" Grid.Column="1" Margin="10,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleRollerCommand}" CommandParameter="T1"
+                              IsChecked="{Binding Plc.Rollers[T1], Mode=OneWay}"
+                              Content="{Binding [Pneu_EnableRollerTable1], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="1" Grid.Column="1" Margin="10,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleRollerCommand}" CommandParameter="T2"
+                              IsChecked="{Binding Plc.Rollers[T2], Mode=OneWay}"
+                              Content="{Binding [Pneu_EnableRollerTable2], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="2" Grid.Column="1" Margin="10,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleRollerCommand}" CommandParameter="Both"
+                              IsChecked="{Binding Plc.Rollers[Both], Mode=OneWay}"
+                              Content="{Binding [Pneu_EnableRollerBoth], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Path Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" Margin="10"
+                      Data="M10,60 H300 M30,60 L60,95 H270 L300,60 M60,95 V120 H270 V95
+                            M80,35 H120 M150,35 H190 M220,35 H260"
+                      Stroke="#303030" StrokeThickness="2" Fill="#A8A8A8" />
+            </Grid>
+        </Border>
+
+        <!-- Table #1 & #2 combined vees zone -->
+        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource HmiPanelBrightYellowBrush}"
+                BorderBrush="{StaticResource HmiBorderBrush}" BorderThickness="1" Margin="0,0,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="45" />
+                    <RowDefinition Height="45" />
+                    <RowDefinition Height="45" />
+                    <RowDefinition Height="45" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ToggleButton Grid.Row="0" Grid.Column="0" Margin="12,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="AllG"
+                              IsChecked="{Binding Plc.Cylinders[G1], Mode=OneWay}"
+                              Content="{Binding [Pneu_UpAllGuide], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="0" Grid.Column="1" Margin="12,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="AllC"
+                              IsChecked="{Binding Plc.Cylinders[C1], Mode=OneWay}"
+                              Content="{Binding [Pneu_UpCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="1" Grid.Column="0" Margin="12,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="AllG"
+                              IsChecked="{Binding Plc.Cylinders[G1D], Mode=OneWay}"
+                              Content="{Binding [Pneu_DownAllGuide], Source={x:Static infra:TranslationSource.Instance}}" />
+                <ToggleButton Grid.Row="1" Grid.Column="1" Margin="12,4" Style="{StaticResource HmiToggleButton}"
+                              Command="{Binding ToggleCylinderCommand}" CommandParameter="AllC"
+                              IsChecked="{Binding Plc.Cylinders[C1D], Mode=OneWay}"
+                              Content="{Binding [Pneu_DownCentering], Source={x:Static infra:TranslationSource.Instance}}" />
+                <Path Grid.Row="2" Grid.RowSpan="3" Grid.ColumnSpan="2" Margin="20"
+                      Data="M20,90 L140,90 L120,20 L40,20 Z M180,90 L300,90 L280,20 L200,20 Z M340,90 L460,90 L440,20 L360,20 Z
+                            M20,90 V115 M140,90 V115 M180,90 V115 M300,90 V115 M340,90 V115 M460,90 V115"
+                      Stroke="#303030" StrokeThickness="1.5" Fill="#B0B0B0" HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

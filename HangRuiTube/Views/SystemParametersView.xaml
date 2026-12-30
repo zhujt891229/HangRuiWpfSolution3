@@ -1,0 +1,214 @@
+<UserControl x:Class="HangRuiTube.Views.SystemParametersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:HangRuiTube.Infrastructure"
+             xmlns:vm="clr-namespace:HangRuiTube.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SystemParametersViewModel}">
+
+    <Grid Background="{StaticResource HmiBackgroundBrush}" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="350" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="660" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Position targets -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HmiPanel}" Margin="0,0,12,12">
+            <StackPanel>
+                <TextBlock Text="{Binding [SysParam_Position], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,12" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="30" />
+                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="100" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [SysParam_Table1], Source={x:Static infra:TranslationSource.Instance}}"
+                               FontWeight="Bold" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding [SysParam_Table2], Source={x:Static infra:TranslationSource.Instance}}"
+                               FontWeight="Bold" HorizontalAlignment="Center" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [SysParam_Loading], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T1Loading, Mode=TwoWay, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding [SysParam_Loading], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="4" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T2Loading, Mode=TwoWay, StringFormat=0.00}" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [SysParam_NearLoading], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T1NearLoading, Mode=TwoWay, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding [SysParam_NearLoading], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="2" Grid.Column="4" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T2NearLoading, Mode=TwoWay, StringFormat=0.00}" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [SysParam_Waiting], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T1Waiting, Mode=TwoWay, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding [SysParam_Waiting], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="3" Grid.Column="4" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T2Waiting, Mode=TwoWay, StringFormat=0.00}" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [SysParam_Low], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T1Low, Mode=TwoWay, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="4" Grid.Column="3" Text="{Binding [SysParam_Low], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="4" Grid.Column="4" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T2Low, Mode=TwoWay, StringFormat=0.00}" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding [SysParam_Bender], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T1Bender, Mode=TwoWay, StringFormat=0.00}" />
+                    <TextBlock Grid.Row="5" Grid.Column="3" Text="{Binding [SysParam_Line], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="5" Grid.Column="4" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.T2Line, Mode=TwoWay, StringFormat=0.00}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Communication configuration -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource HmiPanel}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="{Binding [SysParam_Communication], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,10" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="90" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Grid.Column="0" Background="#C8D8F0" BorderBrush="#808080" BorderThickness="1">
+                        <TextBlock Text="CP1" FontWeight="Bold" HorizontalAlignment="Center" />
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Background="#C8D8F0" BorderBrush="#808080" BorderThickness="1">
+                        <TextBlock Text="CP2" FontWeight="Bold" HorizontalAlignment="Center" />
+                    </Border>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 1" /></TextBlock>
+                    <TextBox Grid.Row="1" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp1_1, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 1" /></TextBlock>
+                    <TextBox Grid.Row="1" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp2_1, Mode=TwoWay}" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 2" /></TextBlock>
+                    <TextBox Grid.Row="2" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp1_2, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 2" /></TextBlock>
+                    <TextBox Grid.Row="2" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp2_2, Mode=TwoWay}" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 3" /></TextBlock>
+                    <TextBox Grid.Row="3" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp1_3, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 3" /></TextBlock>
+                    <TextBox Grid.Row="3" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp2_3, Mode=TwoWay}" />
+                    <Button Grid.Row="1" Grid.Column="2" Grid.RowSpan="2" Margin="4,2" Style="{StaticResource HmiButton}"
+                            Command="{Binding ReadCfgCommand}"
+                            Content="{Binding [SysParam_ReadCfg], Source={x:Static infra:TranslationSource.Instance}}" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 4" /></TextBlock>
+                    <TextBox Grid.Row="4" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp1_4, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource HmiLabel}"><Run Text="{Binding [SysParam_IPAddr], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 4" /></TextBlock>
+                    <TextBox Grid.Row="4" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.IpCp2_4, Mode=TwoWay}" />
+                    <Button Grid.Row="3" Grid.Column="2" Grid.RowSpan="2" Margin="4,2" Style="{StaticResource HmiButton}"
+                            Command="{Binding WriteCfgCommand}"
+                            Content="{Binding [SysParam_WriteCfg], Source={x:Static infra:TranslationSource.Instance}}" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding [SysParam_PortLocal], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="5" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.PortLocalCp1, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding [SysParam_PortLocal], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="5" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.PortLocalCp2, Mode=TwoWay}" />
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="{Binding [SysParam_PortRemote], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="6" Grid.Column="0" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.PortRemoteCp1, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding [SysParam_PortRemote], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="6" Grid.Column="1" Width="48" HorizontalAlignment="Right" Style="{StaticResource HmiValueBox}" Text="{Binding Plc.SystemParams.PortRemoteCp2, Mode=TwoWay}" />
+
+                    <Button Grid.Row="7" Grid.Column="0" Margin="20,2" Style="{StaticResource HmiButton}"
+                            Command="{Binding ResetCommCommand}"
+                            Content="{Binding [SysParam_ResetComm], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <Button Grid.Row="7" Grid.Column="1" Margin="20,2" Style="{StaticResource HmiButton}"
+                            Command="{Binding ResetCommCommand}"
+                            Content="{Binding [SysParam_ResetComm], Source={x:Static infra:TranslationSource.Instance}}" />
+                    <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="60,4" Style="{StaticResource HmiButton}"
+                            Command="{Binding EnableCommCommand}"
+                            Content="{Binding [SysParam_EnableComm], Source={x:Static infra:TranslationSource.Instance}}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Disable tube presence sensors -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HmiPanel}" Margin="0,0,12,0" HorizontalAlignment="Left" Width="440">
+            <StackPanel>
+                <TextBlock Text="{Binding [SysParam_DisablePresence], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,12" />
+                <StackPanel Margin="60,0">
+                    <CheckBox Style="{StaticResource HmiCheckBox}" Margin="0,10"
+                              IsChecked="{Binding Plc.SystemParams.PresenceVee34, Mode=TwoWay}">
+                        <TextBlock><Run Text="{Binding [SysParam_DetectionVee], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 3 &amp; 4" /></TextBlock>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource HmiCheckBox}" Margin="0,10"
+                              IsChecked="{Binding Plc.SystemParams.PresenceVee56, Mode=TwoWay}">
+                        <TextBlock><Run Text="{Binding [SysParam_DetectionVee], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 5 &amp; 6" /></TextBlock>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource HmiCheckBox}" Margin="0,10"
+                              IsChecked="{Binding Plc.SystemParams.PresenceVee78, Mode=TwoWay}">
+                        <TextBlock><Run Text="{Binding [SysParam_DetectionVee], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 7 &amp; 8" /></TextBlock>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource HmiCheckBox}" Margin="0,10"
+                              IsChecked="{Binding Plc.SystemParams.PresenceVee910, Mode=TwoWay}">
+                        <TextBlock><Run Text="{Binding [SysParam_DetectionVee], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 9 &amp; 10" /></TextBlock>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource HmiCheckBox}" Margin="0,10"
+                              IsChecked="{Binding Plc.SystemParams.PresenceVee1112, Mode=TwoWay}">
+                        <TextBlock><Run Text="{Binding [SysParam_DetectionVee], Source={x:Static infra:TranslationSource.Instance}, Mode=OneWay}" /><Run Text=" 11 &amp; 12" /></TextBlock>
+                    </CheckBox>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- PLC date and time -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiPanel}" Margin="0,0,0,0"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Width="320">
+            <StackPanel>
+                <TextBlock Text="{Binding [SysParam_AdjustDateTime], Source={x:Static infra:TranslationSource.Instance}}"
+                           Style="{StaticResource HmiPanelTitle}" Margin="0,0,0,14" />
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="32" />
+                        <RowDefinition Height="32" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [SysParam_Date], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <DatePicker Grid.Row="0" Grid.Column="1" SelectedDate="{Binding Plc.SystemParams.PlcDateTime, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [SysParam_Time], Source={x:Static infra:TranslationSource.Instance}}" Style="{StaticResource HmiLabel}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource HmiValueBox}"
+                             Text="{Binding Plc.SystemParams.PlcDateTime, Mode=TwoWay, StringFormat={}{0:h:mm tt}}" />
+                </Grid>
+                <Button Height="32" Margin="30,16" Style="{StaticResource HmiButton}"
+                        Command="{Binding SetTimeToPlcCommand}"
+                        Content="{Binding [SysParam_SetTimeToPlc], Source={x:Static infra:TranslationSource.Instance}}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
